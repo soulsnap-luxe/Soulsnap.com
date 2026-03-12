@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapSoul | Adaptive Luxe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-grad: linear-gradient(135deg, #f0c9c2 0%, #f9deda 100%);
+            --card-glass: rgba(255, 255, 255, 0.25);
+            --accent: #ff385c;
+            --txt: #2d3436;
+        }
+
+        /* Theme Variations */
+        body.galaxy-mode {
+            --bg-grad: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            --card-glass: rgba(255, 255, 255, 0.1);
+            --accent: #a29bfe;
+            --txt: #ffffff;
+        }
+        body.forest-mode {
+            --bg-grad: linear-gradient(135deg, #134e5e 0%, #71b280 100%);
+            --card-glass: rgba(255, 255, 255, 0.15);
+            --accent: #2ecc71;
+            --txt: #ffffff;
+        }
+        body.ocean-mode {
+            --bg-grad: linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%);
+            --card-glass: rgba(255, 255, 255, 0.2);
+            --accent: #00d2ff;
+            --txt: #ffffff;
+        }
+
+        body, html {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-grad);
+            margin: 0; padding: 0; height: 100%;
+            overflow: hidden; color: var(--txt);
+            transition: background 0.8s ease;
+        }
+
+        #digital-clock {
+            position: fixed; top: 25px; left: 50%; transform: translateX(-50%);
+            z-index: 100; font-size: 14px; font-weight: 700; letter-spacing: 2px;
+            background: rgba(255, 255, 255, 0.1); padding: 8px 20px; border-radius: 50px; backdrop-filter: blur(10px);
+        }
+
+        /* --- 1. LOGIN (Same) --- */
+        #auth-screen {
+            position: relative; z-index: 10; height: 100vh;
+            display: flex; align-items: center; justify-content: center; padding: 20px;
+        }
+        .auth-card {
+            background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(40px);
+            padding: 55px 40px; border-radius: 40px; width: 100%; max-width: 330px; text-align: center; border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .multiverse-logo { font-size: 42px; font-weight: 800; position: relative; display: inline-block; -webkit-text-stroke: 1px #fff; }
+        .multiverse-logo::before {
+            content: "SnapSoul"; position: absolute; top: 0; left: 0; width: 100%; height: 100%; color: #fff;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(135deg, #1e3a8a, #4456ff, #00bcd4, #43a047, #fbc02d, #ff385c);
+            background-size: 200% 200%; animation: flow 20s infinite linear;
+        }
+        @keyframes flow { 0% { background-position: 0% 0%; } 100% { background-position: 200% 200%; } }
+        .heart-on-l { position: absolute; top: -18px; right: 28px; font-size: 26px; animation: pulse 1.5s infinite; filter: drop-shadow(0 0 10px var(--accent)); }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+        input { width: 100%; padding: 18px; margin-bottom: 15px; border-radius: 18px; border: none; outline: none; box-sizing: border-box; }
+        .btn-enter { width: 100%; padding: 18px; background: #2d3436; color: white; border-radius: 18px; border: none; font-weight: 700; cursor: pointer; }
+
+        /* --- 2. DASHBOARD --- */
+        #inner-world { display: none; padding: 80px 20px 20px; box-sizing: border-box; height: 100vh; }
+        .vibe-switcher { display: flex; gap: 10px; margin-bottom: 25px; overflow-x: auto; padding-bottom: 10px; }
+        .vibe-btn { padding: 8px 18px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: var(--txt); font-size: 12px; cursor: pointer; backdrop-filter: blur(10px); }
+
+        .friend-card { background: var(--card-glass); backdrop-filter: blur(20px); padding: 20px; border-radius: 25px; margin-bottom: 15px; display: flex; align-items: center; justify-content: space-between; border: 1px solid rgba(255,255,255,0.2); }
+        .call-btn { width: 40px; height: 40px; border-radius: 12px; border: none; background: white; color: black; cursor: pointer; }
+
+        .bottom-nav { position: fixed; bottom: 30px; left: 20px; right: 20px; background: rgba(255,255,255,0.2); backdrop-filter: blur(30px); height: 70px; border-radius: 35px; display: flex; align-items: center; justify-content: space-around; border: 1px solid rgba(255,255,255,0.2); }
+    </style>
+</head>
+<body>
+
+    <div id="digital-clock">00:00:00</div>
+
+    <div id="auth-screen">
+        <div class="auth-card">
+            <div style="position:relative; display:inline-block; margin-bottom:40px;">
+                <div class="heart-on-l">❤️</div>
+                <div class="multiverse-logo">SnapSoul</div>
+            </div>
+            <input type="text" placeholder="Username">
+            <input type="password" placeholder="Password">
+            <button class="btn-enter" onclick="enterApp()">Enter SnapSoul</button>
+        </div>
+    </div>
+
+    <div id="inner-world">
+        <h2 style="margin:0;">Hello, <span id="user-vibe">Soulmate</span></h2>
+        <p style="margin-bottom:20px; opacity:0.7;">Choose your vibe:</p>
+
+        <div class="vibe-switcher">
+            <div class="vibe-btn" onclick="setTheme('default')">🌸 Rose</div>
+            <div class="vibe-btn" onclick="setTheme('galaxy')">🌌 Galaxy</div>
+            <div class="vibe-btn" onclick="setTheme('forest')">🌲 Forest</div>
+            <div class="vibe-btn" onclick="setTheme('ocean')">🌊 Ocean</div>
+        </div>
+
+        <div class="friend-card">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <div style="width:50px; height:50px; background:var(--accent); border-radius:15px;"></div>
+                <div><b>Isha Sharma</b><br><small>Online</small></div>
+            </div>
+            <div style="display:flex; gap:8px;">
+                <button class="call-btn"><i class="fas fa-phone"></i></button>
+                <button class="call-btn" style="background:black; color:white;"><i class="fas fa-video"></i></button>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <i class="fas fa-home"></i>
+            <i class="fas fa-search" style="opacity:0.4;"></i>
+            <div style="background:var(--accent); width:55px; height:55px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; transform:translateY(-15px);"><i class="fas fa-plus"></i></div>
+            <i class="fas fa-comment" style="opacity:0.4;"></i>
+            <i class="fas fa-user" style="opacity:0.4;"></i>
+        </div>
+    </div>
+
+    <script>
+        function updateClock() {
+            document.getElementById('digital-clock').innerText = new Date().toLocaleTimeString('en-GB');
+        }
+        setInterval(updateClock, 1000); updateClock();
+
+        function enterApp() {
+            document.getElementById('auth-screen').style.display = 'none';
+            document.getElementById('inner-world').style.display = 'block';
+        }
+
+        function setTheme(theme) {
+            document.body.className = ''; // Reset
+            if(theme !== 'default') document.body.classList.add(theme + '-mode');
+            document.getElementById('user-vibe').innerText = theme.charAt(0).toUpperCase() + theme.slice(1);
+        }
+    </script>
+</body>
+</html>
